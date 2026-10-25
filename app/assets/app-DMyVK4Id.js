@@ -1,0 +1,1 @@
+import{m as e,n as t,t as n}from"./style-_YINTYat.js";var r=e(),i=t(),a=document.getElementById(`root`);window.top===window.self?(0,r.createRoot)(a).render((0,i.jsx)(n,{})):a.textContent=`이 페이지를 새 창에서 열어주세요.`;
