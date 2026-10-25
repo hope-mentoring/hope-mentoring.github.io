@@ -1,0 +1,1 @@
+import{g as e,i as t,r as n,t as r}from"./style-BMPLzswt.js";var i=e(),a=t(),o=document.getElementById(`root`);window.top===window.self?(n(),(0,i.createRoot)(o).render((0,a.jsx)(r,{}))):o.textContent=`이 페이지를 새 창에서 열어주세요.`;

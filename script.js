@@ -83,6 +83,12 @@ document.querySelectorAll(".edit-details").forEach((details) => {
 });
 
 const SUPPORT_EMAIL = "dlwhdghk1259@naver.com";
+const supportDevice = /Android/i.test(navigator.userAgent) ? "Android"
+  : /iPad/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? "iPad"
+  : /iPhone|iPod/i.test(navigator.userAgent) ? "iPhone"
+  : /Windows/i.test(navigator.userAgent) ? "Windows" : "잘 모르겠음";
+const supportDeviceSelect = document.getElementById("support-os");
+if (supportDeviceSelect) supportDeviceSelect.value = supportDevice;
 
 function getSupportFormValue(id, fallback = "작성하지 않음") {
   const value = document.getElementById(id)?.value.trim();
@@ -91,12 +97,13 @@ function getSupportFormValue(id, fallback = "작성하지 않음") {
 
 function buildSupportMessage() {
   const pagePlatform = (
+    (supportDevice !== "잘 모르겠음" ? supportDevice : null) ||
     navigator.userAgentData?.platform ||
     navigator.platform ||
     "확인할 수 없음"
   );
-  const browser = (navigator.userAgent.match(/Edg\/[\d.]+/) ||
-    navigator.userAgent.match(/(?:Chrome|Firefox|Version)\/[\d.]+/))?.[0] || "확인 필요";
+  const browser = (navigator.userAgent.match(/(?:EdgiOS|EdgA|Edg|SamsungBrowser)\/[\d.]+/) ||
+    navigator.userAgent.match(/(?:CriOS|FxiOS|Chrome|Firefox|Version)\/[\d.]+/))?.[0] || "확인 필요";
 
   return [
     "[멘토 엑셀일지 도우미 오류 문의]",
@@ -104,7 +111,7 @@ function buildSupportMessage() {
     `받는 사람: ${SUPPORT_EMAIL}`,
     "메일 제목: [멘토 엑셀일지 도우미] 오류 문의",
     "",
-    "1. 사용한 컴퓨터",
+    "1. 사용한 기기",
     getSupportFormValue("support-os"),
     "",
     "2. 문제가 생긴 화면",
@@ -126,7 +133,7 @@ function buildSupportMessage() {
     "가능하면 오류 화면 캡처와 화면의 '오류 내용 복사'로 복사한 내용을 함께 보내주세요.",
     "",
     "[자동으로 포함된 정보]",
-    `컴퓨터 정보: ${pagePlatform}`,
+    `기기 정보: ${pagePlatform}`,
     `브라우저: ${browser}`,
     `서비스 주소: ${location.origin}`,
     "이용 방식: 웹 도우미",

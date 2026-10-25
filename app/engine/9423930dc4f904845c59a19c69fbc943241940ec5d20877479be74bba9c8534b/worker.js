@@ -66,6 +66,14 @@ async function download(path, limit) {
   return bytes;
 }
 async function prepare(request) {
+  try {
+    const bytes = new FileReaderSync().readAsArrayBuffer(new Blob([new Uint8Array([1])]));
+    if (bytes.byteLength !== 1 || typeof crypto?.subtle?.digest !== "function" ||
+        !WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])))
+      throw new Error("unsupported");
+  } catch {
+    throw new Error("BROWSER_NOT_SUPPORTED");
+  }
   post(request, "progress", { phase: "CHECKING_RESOURCES" });
   let manifest;
   try {
