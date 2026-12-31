@@ -1,0 +1,1 @@
+import{a as e,r as t,s as n,t as r}from"./style-DkG1-pZx.js";var i=n(),a=e(),o=document.getElementById(`root`);window.top===window.self?(t(),(0,i.createRoot)(o).render((0,a.jsx)(r,{}))):o.textContent=`이 페이지를 새 창에서 열어주세요.`;
