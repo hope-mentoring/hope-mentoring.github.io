@@ -107,27 +107,6 @@ a {
   background: var(--surface);
 }
 
-.hero::before,
-.hero::after {
-  position: absolute;
-  content: "";
-  pointer-events: none;
-}
-
-.hero::before {
-  top: 22%;
-  left: 0;
-  width: 100%;
-  border-top: 1px solid #eef1f5;
-}
-
-.hero::after {
-  bottom: 18%;
-  left: 0;
-  width: 100%;
-  border-top: 1px solid #eef1f5;
-}
-
 .hero-copy {
   position: relative;
   z-index: 1;
@@ -238,7 +217,7 @@ a {
   margin-top: 70px;
   grid-template-columns: 1fr 220px 1fr;
   align-items: center;
-  gap: 22px;
+  gap: 0;
 }
 
 .file-tile,
@@ -311,7 +290,6 @@ a {
   width: 68px;
   height: 68px;
   filter: drop-shadow(0 12px 14px rgba(31, 40, 55, 0.14));
-  animation: float-icon 3.4s ease-in-out infinite;
 }
 
 .motion-line {
@@ -333,6 +311,10 @@ a {
   animation: travel 2.1s ease-in-out infinite;
 }
 
+.journey-center .motion-line:last-child::after {
+  animation-delay: 1.05s;
+}
+
 .hero-hint {
   position: absolute;
   z-index: 1;
@@ -341,12 +323,6 @@ a {
   color: #8e98aa;
   font-size: 13px;
   font-weight: 700;
-}
-
-@keyframes float-icon {
-  0%,
-  100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
 }
 
 @keyframes travel {
